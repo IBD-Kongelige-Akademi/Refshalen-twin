@@ -21,6 +21,7 @@ import { CityAudioSystem } from './audio-system.js';
 import { nightlife, nightlifeLevel } from './nightlife.js';
 import { createNightlifeScene } from './nightlife-scene.js';
 import { createHarbourBuses } from './harbour-bus.js';
+import { createDockCranes } from './dock-cranes.js';
 import { SEA_LEVEL_LOCAL as HARBOUR_WATER_Y } from './tile-grid.js';
 import { createPhotoDrawBudget, createPhotoRenderCallback } from './facade-lod.js';
 import { OverviewMap } from './overview-map.js';
@@ -661,6 +662,7 @@ async function initApp() {
   // the harbour buses 991 / 992 on their sailing line (tools/geodata/bus_lines.py build_ferries, js/harbour-bus.js)
   const harbourBuses = createHarbourBuses(scene, { waterLevel: HARBOUR_WATER_Y });
   cameraSystem.harbourBuses = harbourBuses; // the 'havnebus' camera rides on the first boat
+  const dockCranes = createDockCranes(scene, { ground: (x, z) => controllerManager.getGroundHeight?.(x, z, 'car') }); // the listed cranes on Dokøen
   world.fetchCityJson?.('ferry-lines.json').then((doc) => harbourBuses.setLines(doc)).catch((e) => console.info('[harbour bus] no data/city/ferry-lines.json:', e?.message || e));
   // Building model level (js/buildings-stream.js setLevel): plain LoD2 -> + Skraafoto photos -> + generated windows / doors -> + hero buildings
   const levelButtons = [...document.querySelectorAll('[data-building-level]')];
@@ -1179,7 +1181,7 @@ async function initApp() {
   if (new URLSearchParams(location.search).has('hooks')) {
     Object.defineProperty(globalThis.__twin, 'shaderBudget', { get: () => photoDrawBudget.snapshot(), enumerable: true });
     const updateCamera = cameraSystem.update.bind(cameraSystem);
-    Object.assign(globalThis.__twin, { THREE, trafficSystem, mapSystem, freeCam: null, frozen: false, stream: world.stream || null, nightlife, nightlifeScene, harbourBuses, audioSystem });
+    Object.assign(globalThis.__twin, { THREE, trafficSystem, mapSystem, freeCam: null, frozen: false, stream: world.stream || null, nightlife, nightlifeScene, harbourBuses, dockCranes, audioSystem });
     cameraSystem.update = (dt, time) => {
       updateCamera(dt, time);
       const f = globalThis.__twin.freeCam;

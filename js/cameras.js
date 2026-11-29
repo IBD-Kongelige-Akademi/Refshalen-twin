@@ -147,6 +147,7 @@ class CameraSystem {
   setCameraPreset(presetId, snapImmediately = false) {
     const preset = CAMERA_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
+    if (preset.id === 'havnebus' && this.activePresetId !== 'havnebus') this.resetOrbit(); // aboard: start by looking ashore
     this.activePresetId = preset.id;
     this.camera.fov = preset.fov;
     this.camera.updateProjectionMatrix();
@@ -157,7 +158,7 @@ class CameraSystem {
 
   applyGamepadInput(lookX, lookY, zoom, dt) {
     if (!(dt > 0) || !Number.isFinite(dt)) return;
-    if (this.activePresetId !== 'chase' && this.activePresetId !== 'pov') return;
+    if (this.activePresetId !== 'chase' && this.activePresetId !== 'pov' && this.activePresetId !== 'havnebus') return;
     // POV uses the orbit angles, but only chase renders a zoomed camera distance.
     if (this.activePresetId !== 'chase') zoom = 0;
     if (!lookX && !lookY && !zoom) return;
@@ -207,7 +208,7 @@ class CameraSystem {
       this.userOrbitTimer = Math.max(0, this.userOrbitTimer - dt);
     }
 
-    if (!this.isDragging && this.userOrbitTimer <= 0 && Math.abs(entity.speed) > 0.5) {
+    if (!this.isDragging && this.userOrbitTimer <= 0 && Math.abs(entity.speed) > 0.5 && this.activePresetId !== 'havnebus') {
       this.orbitYawOffset -= Math.round(this.orbitYawOffset / (Math.PI * 2)) * (Math.PI * 2);
       this.orbitYawOffset += (0.0 - this.orbitYawOffset) * (1 - Math.exp(-dt * 2.2));
     }
@@ -345,7 +346,7 @@ class CameraSystem {
       }
 
       case 'havnebus': {
-        // On deck of a harbour bus (js/harbour-bus.js), by the rail, looking out over the water to the Holmen side (east) of the
+        // On the open aft deck of a harbour bus (js/harbour-bus.js), by the rail, looking out over the water to the Holmen side (east) of the
         // harbour, a little ahead of the beam; the camera rides with the boat (snapped below, like the POV camera)
         const boats = this.harbourBuses?.boats || [];
         const boat = boats[this.harbourBoat % Math.max(boats.length, 1)];
@@ -356,11 +357,15 @@ class CameraSystem {
         let sx = Math.cos(h), sz = -Math.sin(h);  // one beam
         if (sx < 0) { sx = -sx; sz = -sz; }       // the eastern beam: Holmen, the opera, Refshaleøen
         const lookAhead = 0.35;
-        const dx = sx + fx * lookAhead, dz = sz + fz * lookAhead;
+        const bx = sx + fx * lookAhead, bz = sz + fz * lookAhead;
+        // look around: dragging (mouse / touch) or the right stick turns the head; the boat's own turns carry it along
+        const yaw = this.orbitYawOffset, cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const dx = bx * cy + bz * sy, dz = -bx * sy + bz * cy;
         const n = Math.hypot(dx, dz) || 1;
+        const pitch = Math.max(-0.6, Math.min(0.9, (this.orbitPitchOffset - 0.09) * 1.6));
         const sway = Math.sin(elapsed * 0.6) * 0.08;
-        desiredPos.set(m.x + sx * 2.3 - fx * 4.0, m.y + 3.4 + sway, m.z + sz * 2.3 - fz * 4.0);
-        desiredLook.set(desiredPos.x + (dx / n) * 80, m.y + 6.0, desiredPos.z + (dz / n) * 80);
+        desiredPos.set(m.x + sx * 2.2 - fx * 8.6, m.y + 3.2 + sway, m.z + sz * 2.2 - fz * 8.6); // standing on the open aft deck, by the rail
+        desiredLook.set(desiredPos.x + (dx / n) * 80, desiredPos.y + 2.8 - Math.tan(pitch) * 80, desiredPos.z + (dz / n) * 80);
         break;
       }
 

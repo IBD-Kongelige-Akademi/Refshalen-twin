@@ -80,6 +80,7 @@
   <link rel="modulepreload" href="./js/gamepad-controls.js" />
   <link rel="modulepreload" href="./js/harbour-bus-motion.js" />
   <link rel="modulepreload" href="./js/harbour-bus.js" />
+  <link rel="modulepreload" href="./js/dock-cranes.js" />
   <link rel="modulepreload" href="./js/hud-nav.js" />
   <link rel="modulepreload" href="./js/input-hints.js" />
   <link rel="modulepreload" href="./js/tour.js" />
@@ -192,7 +193,7 @@
   <!-- Loading Screen -->
   <div id="loading-overlay" role="status" aria-live="polite">
     <div class="loader">
-      <span class="brand-mark loader-bullet" role="img" aria-label="Refshaleøen Twin"></span>
+      <span class="brand-mark loader-bullet" role="img" aria-label="Det Kongelige Akademi"><video class="seal-video" autoplay muted loop playsinline preload="auto" poster="css/segl.png" aria-hidden="true"><source src="css/segl-animeret.webm" type="video/webm"><source src="css/segl-animeret.mp4" type="video/mp4"></video></span>
       <div class="loader-title">Refshaleøen Twin</div>
       <div class="loader-track is-indeterminate" aria-hidden="true"><span id="loading-progress" class="loader-fill"></span></div>
       <!-- in Danish, the default language: this shows before js/i18n.js has loaded (it maps it back for English) -->
@@ -207,7 +208,7 @@
   <!-- Top-Left: Brand & Renderer Telemetry -->
   <header class="hud hud-top-left">
     <div class="panel brand">
-      <span class="brand-mark" role="img" aria-label="Refshaleøen Twin"></span>
+      <span class="brand-mark" role="img" aria-label="Det Kongelige Akademi"></span>
       <div class="brand-titles">
         <div class="brand-heading">
           <h1>Refshaleøen Twin</h1>
@@ -355,7 +356,7 @@
   <section id="start-screen" class="start-screen" role="dialog" aria-modal="true" aria-labelledby="start-title" hidden>
     <div class="start-card panel">
       <header class="start-head">
-        <span class="brand-mark" role="img" aria-label="Refshaleøen Twin"></span>
+        <span class="brand-mark" role="img" aria-label="Det Kongelige Akademi"></span>
         <div>
           <div class="start-kicker">Det Kongelige Akademi · Refshaleøen</div>
           <h2 id="start-title" class="start-title">Refshaleøen Twin</h2>
@@ -519,7 +520,7 @@
 
     <div class="fullmap-header">
       <div class="panel fullmap-title">
-        <span class="brand-mark" role="img" aria-label="Refshaleøen Twin"></span>
+        <span class="brand-mark" role="img" aria-label="Det Kongelige Akademi"></span>
         <div>
           <h2>Refshaleøen Street Map</h2>
           <p id="fullmap-player-info" class="fullmap-subtitle">You are at Gammel Torv</p>
