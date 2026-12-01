@@ -1,7 +1,7 @@
 {
  "out": "site-data",
  "files": 55,
- "bytes": 60850646,
+ "bytes": 60830577,
  "manifestBytes": 4785,
  "folders": {
   "a": {
@@ -21,8 +21,8 @@
   },
   "t": {
    "files": 9,
-   "bytes": 8008416,
-   "largest": 2627128
+   "bytes": 7988347,
+   "largest": 2626462
   },
   "x": {
    "files": 4,
@@ -63,5 +63,5 @@
    "block": 2
   }
  ],
- "seconds": 3
+ "seconds": 6
 }

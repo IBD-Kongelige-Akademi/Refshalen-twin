@@ -27,17 +27,17 @@ const CAMERA_PRESETS = [
 // Scenic vantage points: stand `back` metres behind and `up` metres above the teleport location (looking along its
 // heading), or at a fixed `pos`, and look at the point `ahead` metres in front of it, `lookY` metres up.
 const SCENIC_VIEWS = {
-  reffen: { back: 25, up: 8, ahead: 45, lookY: 6, sway: 2.5 },
-  bw: { back: 25, up: 8, ahead: 60, lookY: 10, sway: 3 },
-  mastekranen: { back: 25, up: 6, ahead: 40, lookY: 25, sway: 3.5 },
-  operaen: { back: 25, up: 6, ahead: 40, lookY: 12, sway: 2 },
-  akademiet: { back: 20, up: 5, ahead: 40, lookY: 8, sway: 2 },
-  cc: { back: 20, up: 6, ahead: 40, lookY: 8, sway: 3 },
+  reffen: { pos: [-297.7, 3.4, -366.8], look: [-267.8, 5.5, -393.3], sway: 0.6 },
+  bw: { pos: [419.2, 2.3, -366.5], look: [379.6, 9.8, -360.6], sway: 0.6 },
+  mastekranen: { pos: [-389.1, 2.3, 325.5], look: [-372.6, 9.0, 289.1], sway: 0.6 },
+  operaen: { pos: [-652.1, 2.3, 806.7], look: [-648.7, 5.7, 846.6], sway: 0.6 },
+  akademiet: { pos: [-433, 2.2, 1015.7], look: [-447.6, 5.9, 978.5], sway: 0.6 },
+  cc: { pos: [75.1, 3.5, -415.1], look: [99.4, 2.3, -383.4], sway: 0.6 },
   marmorkirken: { back: 30, up: 6, ahead: 110, lookY: 30, sway: 2 },
-  operaparken: { back: 20, up: 6, ahead: 35, lookY: 4, sway: 3 },
-  kai: { back: 20, up: 6, ahead: 45, lookY: 8, sway: 3 },
-  banchina: { back: 15, up: 4, ahead: 60, lookY: 2, sway: 2 },
-  bygning147: { back: 10, up: 3, ahead: 70, lookY: 9, sway: 1.5 }
+  operaparken: { pos: [-583.4, 2.2, 1113.6], look: [-623.4, 4.8, 1114.0], sway: 0.6 },
+  kai: { pos: [-840.9, 1.9, 1228.7], look: [-806.1, 9.2, 1208.9], sway: 0.6 },
+  banchina: { pos: [-46.2, 2.4, 45.8], look: [-66.1, 8.9, 80.5], sway: 0.6 },
+  bygning147: { pos: [-7.3, 3.0, 114.7], look: [-6.4, 4.6, 74.7], sway: 0.6 }
 };
 
 // Degrees the chase & action cameras widen their field of view by per m/s, and at most (reached at 40 m/s, a little

@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { TELEPORT_LOCATIONS } from '../js/city-config.js';
-import { createRace, finishSegments, COUNTDOWN, FINISH_RADIUS } from '../js/race.js';
+import { createRace, finishSegments, COUNTDOWN, FINISH_RADIUS, RACE_START, RACE_FINISH } from '../js/race.js';
 import { createScores, parFor } from '../js/race-scores.js';
 
-const start = TELEPORT_LOCATIONS.reffen;
-const target = TELEPORT_LOCATIONS.akademiet;
+const start = RACE_START;
+const target = RACE_FINISH;
 // the street as the road graph has it (data/city/roadgraph.json, Danneskiold-Samsøes Allé by the Academy)
 const STREET = [[-333.08, 866.17, -363.19, 937.04], [-363.19, 937.04, -432.13, 1100.0]];
 

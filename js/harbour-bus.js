@@ -16,7 +16,7 @@ export function boatModel() {
   // After photographs of Movia's electric harbour buses: a charcoal hull, Movia-yellow topsides with a black band, a long saloon with
   // big dark windows in yellow frames, the wheelhouse raised over its forward end with a raked windscreen, and the open bow deck
   // where people stand: white bulwarks inside with a black handrail on top, black bollards, the boarding ramp folded up at the
-  // stem between two white rounded lockers (a searchlight on one), a bike stand at the saloon front. A small stern deck with the flag.
+  // stem, a bike stand at the saloon front. A small stern deck with the flag.
   // Local +z is the bow; y 0 is the waterline; the deck is at DECK_Y.
   const g = new THREE.Group();
   g.name = 'harbour-bus';
@@ -110,21 +110,15 @@ export function boatModel() {
     // bollards at the corners and amidships
     cyl(0.14, 0.4, x * (hw - 0.55), D, fz1 - 0.3, M.rail);
     cyl(0.14, 0.4, x * (hw - 0.55), D, fz0 + 0.8, M.rail);
-    // the white rounded lockers either side of the ramp
-    const lx = x * 1.75;
-    box(1.3, 0.85, 1.4, lx, D, fz1 - 0.45, M.white);
-    const top = box(1.3, 0.12, 1.5, lx, D + 0.85, fz1 - 0.5, M.white, 0.28);   // the lid, sloping up towards the stem
-    top.position.y += 0.18;
     // the black frames that guide the ramp
     tube([x * 1.0, D, fz1 + 0.75], [x * 1.0, D + 1.9, fz1 + 0.75], 0.035, M.rail);
     tube([x * 1.0, D + 1.9, fz1 + 0.75], [x * 1.0, D + 1.9, fz1 + 1.3], 0.035, M.rail);
     tube([x * 1.0, D + 1.9, fz1 + 1.3], [x * 1.0, D + 0.6, fz1 + 1.3], 0.035, M.rail);
   }
-  // the boarding ramp, folded up between the lockers, with its grating rungs on top
+  // the boarding ramp, folded up at the stem, with its grating rungs on top
   box(1.8, 1.8, 0.14, 0, D, fz1 + 1.2, M.ramp, -0.08);
   for (let k = 0; k < 4; k++) box(1.8, 0.05, 0.08, 0, D + 1.82 + k * 0.07, fz1 + 1.12 + k * 0.05, M.rail);
   box(1.6, 0.03, 0.9, 0, D + 0.01, fz1 - 0.2, M.ramp);            // the ramp's well in the deck
-  cyl(0.2, 0.3, 1.9, D + 1.2, fz1 - 0.3, M.white, 10);               // the searchlight on the starboard locker
 
   // ---- the stern deck: a low rail, the flag
   for (const x of [-1, 1]) tube([x * (hw - 0.1), D + 1.1, -half + 0.6], [x * (hw - 0.1), D + 1.1, s0], 0.03, M.rail);

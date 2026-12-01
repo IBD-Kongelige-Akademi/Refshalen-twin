@@ -969,6 +969,12 @@ def main(argv=None):
             for tid, bid in below_ground.apply(TILES_DIR, write=lambda path, txt: S.atomic_write(path, txt)):
                 log(f"[below ground] {tid} {bid}")
         elif s == "index":
+            import quay_ground
+
+            for tid, n in quay_ground.raise_quays(TILES_DIR, write=lambda path, txt: S.atomic_write(path, txt)):
+                log(f"[quays] {tid}: {n} quay vertices raised to {quay_ground.QUAY_MIN} m over the sea")
+            for tid, n, mx, med in quay_ground.apply(TILES_DIR, write=lambda path, txt: S.atomic_write(path, txt)):
+                log(f"[quays] {tid}: {n} ground cells raised behind the quays (median {med:.2f} m, max {mx:.2f} m)")
             stage_index(a, tiles, cells)
         elif s == "report":
             import city_report

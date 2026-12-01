@@ -32,7 +32,7 @@ const REFSHALEVEJ = { x: -6.5, z: -92.5, heading: 2.89 };
 const REFSHALEVEJ_CYCLE = { x: -3.1, z: -91.6, heading: 2.89 };
 const REFSHALEVEJ_PAVEMENT = { x: -1.2, z: -91.1, heading: 2.89 };
 // the visitor's start: in front of Reffen (TELEPORT_LOCATIONS.reffen)
-const REFFEN_SPOT = { x: -174.6, z: -417.8, heading: -0.29 };
+const REFFEN_SPOT = { x: -294.5, z: -369.7, heading: 2.29 };
 const GOLDEN = [{ time: 'golden' }, { sky: 'clear', wet: null }];
 // The director's opening: high over the harbour inlet looking across Holmen and Refshaleøen, then down to Reffen
 const CITY_ORBIT = { orbit: [-250, 200], radius: 900, height: 420, lookY: 0, from: Math.PI, speed: 0.05 };

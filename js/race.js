@@ -11,13 +11,17 @@ import { REF_SPEED, SANITY, parFor, adjustedTime, raceMode, createScores } from 
 export const COUNTDOWN = 3; // s
 export const FINISH_RADIUS = 8; // m from the street's centre line
 export const FINISH_REACH = 60; // m: the allé's links this close to the Akademiet teleport
+// the race's own start and finish, kept where they were when the times on the board were set (the teleport presets have moved to
+// better views since): on the road in front of Reffen, and on Danneskiold-Samsøes Allé by the Academy
+export const RACE_START = { ...TELEPORT_LOCATIONS.reffen, x: -174.6, z: -417.8, heading: -0.29 };
+export const RACE_FINISH = { ...TELEPORT_LOCATIONS.akademiet, x: -364.4, z: 939.9, heading: -1.97 };
 export const FINISH_FALLBACK_RADIUS = 25; // m from TELEPORT_LOCATIONS.akademiet when the road graph has no Danneskiold-Samsøes Allé
 export const FINISH_NAME = 'Danneskiold-Samsøes Allé'; // the Academy's street on Holmen
 const JUMP = 60; // m in one update: a teleport, which ends the race
 const HEADING_LOOKAHEAD = 25; // m along the route: the start faces that way
 
 /** The finish line's segments [ax, az, bx, bz] from the road graph's links named `name`. */
-export function finishSegments(graph, name = FINISH_NAME, near = TELEPORT_LOCATIONS.akademiet, reach = FINISH_REACH) {
+export function finishSegments(graph, name = FINISH_NAME, near = RACE_FINISH, reach = FINISH_REACH) {
   if (!graph?.names || !graph.links || !graph.nodes) return [];
   const idx = graph.names.indexOf(name);
   if (idx < 0) return [];
@@ -59,8 +63,8 @@ export function createRace(deps) {
   const {
     controllerManager, mapSystem = null, teleportTo,
     router = mapSystem?.router || null,
-    start = TELEPORT_LOCATIONS.reffen,
-    target = TELEPORT_LOCATIONS.akademiet,
+    start = RACE_START,
+    target = RACE_FINISH,
     finish = [],
     scores = createScores(deps.storage),
     ui = {}
