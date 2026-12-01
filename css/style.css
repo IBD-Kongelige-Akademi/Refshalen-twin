@@ -1931,3 +1931,10 @@ body.start-open .hud > * { pointer-events: none; }
   .start-features li { padding: 3px 0; }
   .start-label { margin: 12px 0 6px; }
 }
+
+/* P: the copied viewpoint (js/main.js copyViewpoint) */
+.viewpoint-note {
+  position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 60; max-width: min(92vw, 900px);
+  padding: 10px 14px; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); user-select: all;
+}
+.viewpoint-note[hidden] { display: none; }

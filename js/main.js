@@ -1044,8 +1044,35 @@ async function initApp() {
       case 'KeyB':
         if (!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !mapSystem.isFullMapOpen) audioSystem.honk(controllerManager.getActiveEntity());
         break;
+      case 'KeyP':
+        if (!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) copyViewpoint();
+        break;
     }
   });
+
+  // P: the current viewpoint as text (the player's position and heading, the camera's position and where it looks), copied to the
+  // clipboard and shown for a few seconds, so a good view can be sent on and made a teleport preset / scenic camera (js/city-config.js,
+  // js/cameras.js SCENIC_VIEWS pos + look)
+  let viewpointNote = null;
+  function copyViewpoint() {
+    const ent = controllerManager.getActiveEntity();
+    const r = (v) => Math.round(v * 10) / 10;
+    const c = cameraSystem.currentPos, l = cameraSystem.currentLookAt;
+    const text = `viewpoint mode=${controllerManager.activeMode} x=${r(ent.position.x)} z=${r(ent.position.z)} y=${r(ent.position.y)} heading=${(Math.round(ent.heading * 100) / 100)}`
+      + ` | camera=${cameraSystem.activePresetId} pos=[${r(c.x)}, ${r(c.y)}, ${r(c.z)}] look=[${r(l.x)}, ${r(l.y)}, ${r(l.z)}]`;
+    navigator.clipboard?.writeText(text).catch(() => {});
+    console.info('[viewpoint]', text);
+    if (!viewpointNote) {
+      viewpointNote = document.createElement('div');
+      viewpointNote.className = 'viewpoint-note panel';
+      viewpointNote.setAttribute('role', 'status');
+      document.body.appendChild(viewpointNote);
+    }
+    viewpointNote.textContent = `${t('Viewpoint copied')}: ${text}`;
+    viewpointNote.hidden = false;
+    clearTimeout(copyViewpoint.timer);
+    copyViewpoint.timer = setTimeout(() => { viewpointNote.hidden = true; }, 6000);
+  }
 
   window.addEventListener('resize', () => {
     cameraSystem.onResize(window.innerWidth, window.innerHeight);
@@ -1225,7 +1252,16 @@ async function initApp() {
       if (!race.abort('idle')) { race.dismiss(); raceUi.hideResult(); }
     }
     race.update(rawDt); // wall time too: the clock is a stopwatch; it holds the player on the line during the countdown
+    // aboard the harbour bus the keys turn the head (W/S up and down, A/D left and right) instead of moving the player
+    const aboard = cameraSystem.activePresetId === 'havnebus';
+    let heldKeys = null;
+    if (aboard) {
+      cameraSystem.steerLook(controllerManager.keys, dt);
+      heldKeys = { ...controllerManager.keys };
+      for (const k of Object.keys(controllerManager.keys)) controllerManager.keys[k] = false;
+    }
     controllerManager.update(dt, elapsed);
+    if (heldKeys) Object.assign(controllerManager.keys, heldKeys);
     cameraSystem.update(dt, elapsed);
     trafficSystem.update(
       dt,

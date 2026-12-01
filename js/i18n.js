@@ -32,6 +32,7 @@ const DA = {
   "Refshaleøen · Refshalevej 147 · start": "Refshaleøen · Refshalevej 147 · start",
   "B&W office building": "B&Ws kontorbygning",
   "Aboard the harbour bus": "Ombord på havnebussen",
+  "Viewpoint copied": "Udsigtspunkt kopieret",
   "Inderhavnen · rides line 991/992, looking ashore": "Inderhavnen · sejler med linje 991/992 og kigger ind mod land",
   "Bygning 147 on Refshalevej, the 1955 B&W office building, here as Anders Hermund's Rhino model.": "Bygning 147 på Refshalevej, B&Ws kontorbygning fra 1955, her som Anders Hermunds Rhino-model.",
   "Welcome to Refshaleøen: the old B&W shipyard island and Holmen as a digital twin, built from open Danish map data.": "Velkommen til Refshaleøen: den gamle B&W-værftsø og Holmen som digital tvilling, bygget af åbne danske kortdata.",

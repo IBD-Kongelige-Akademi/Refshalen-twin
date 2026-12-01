@@ -168,6 +168,18 @@ class CameraSystem {
     this.userOrbitTimer = 4.0;
   }
 
+  /** Aboard the harbour bus: the movement keys turn the head (A/D left/right, W/S up/down), `keys` = controllerManager.keys. */
+  steerLook(keys, dt) {
+    if (!(dt > 0) || !Number.isFinite(dt)) return;
+    const k = (v) => (v === true ? 1 : Number(v) || 0);
+    const turn = k(keys.left) - k(keys.right);
+    const tilt = k(keys.backward) - k(keys.forward);
+    if (!turn && !tilt) return;
+    this.orbitYawOffset += turn * 1.4 * dt;
+    this.orbitPitchOffset = Math.max(-0.32, Math.min(0.68, this.orbitPitchOffset + tilt * 0.7 * dt));
+    this.userOrbitTimer = 4.0;
+  }
+
   resetOrbit() {
     this.orbitYawOffset = 0;
     this.orbitPitchOffset = 0.09;
@@ -346,7 +358,7 @@ class CameraSystem {
       }
 
       case 'havnebus': {
-        // On the open aft deck of a harbour bus (js/harbour-bus.js), by the rail, looking out over the water to the Holmen side (east) of the
+        // On the open bow deck of a harbour bus (js/harbour-bus.js), by the bulwark, looking out over the water to the Holmen side (east) of the
         // harbour, a little ahead of the beam; the camera rides with the boat (snapped below, like the POV camera)
         const boats = this.harbourBuses?.boats || [];
         const boat = boats[this.harbourBoat % Math.max(boats.length, 1)];
@@ -356,7 +368,7 @@ class CameraSystem {
         const fx = Math.sin(h), fz = Math.cos(h); // forward
         let sx = Math.cos(h), sz = -Math.sin(h);  // one beam
         if (sx < 0) { sx = -sx; sz = -sz; }       // the eastern beam: Holmen, the opera, Refshaleøen
-        const lookAhead = 0.35;
+        const lookAhead = 0.6;
         const bx = sx + fx * lookAhead, bz = sz + fz * lookAhead;
         // look around: dragging (mouse / touch) or the right stick turns the head; the boat's own turns carry it along
         const yaw = this.orbitYawOffset, cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -364,7 +376,7 @@ class CameraSystem {
         const n = Math.hypot(dx, dz) || 1;
         const pitch = Math.max(-0.6, Math.min(0.9, (this.orbitPitchOffset - 0.09) * 1.6));
         const sway = Math.sin(elapsed * 0.6) * 0.08;
-        desiredPos.set(m.x + sx * 2.2 - fx * 8.6, m.y + 3.2 + sway, m.z + sz * 2.2 - fz * 8.6); // standing on the open aft deck, by the rail
+        desiredPos.set(m.x + sx * 1.9 + fx * 8.4, m.y + 3.15 + sway, m.z + sz * 1.9 + fz * 8.4); // standing on the open bow deck, by the bulwark
         desiredLook.set(desiredPos.x + (dx / n) * 80, desiredPos.y + 2.8 - Math.tan(pitch) * 80, desiredPos.z + (dz / n) * 80);
         break;
       }
