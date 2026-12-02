@@ -1,8 +1,8 @@
 {
  "out": "site-data",
- "files": 55,
- "bytes": 60830577,
- "manifestBytes": 4785,
+ "files": 56,
+ "bytes": 60838133,
+ "manifestBytes": 4882,
  "folders": {
   "a": {
    "files": 30,
@@ -11,13 +11,13 @@
   },
   "c": {
    "files": 2,
-   "bytes": 945039,
-   "largest": 704635
+   "bytes": 945047,
+   "largest": 704643
   },
   "d": {
    "files": 9,
-   "bytes": 2428457,
-   "largest": 487703
+   "bytes": 2429303,
+   "largest": 487705
   },
   "t": {
    "files": 9,
@@ -25,8 +25,8 @@
    "largest": 2626462
   },
   "x": {
-   "files": 4,
-   "bytes": 742520,
+   "files": 5,
+   "bytes": 749125,
    "largest": 463127
   }
  },
@@ -63,5 +63,5 @@
    "block": 2
   }
  ],
- "seconds": 6
+ "seconds": 9
 }
